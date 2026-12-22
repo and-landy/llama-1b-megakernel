@@ -12,6 +12,8 @@ One CUDA kernel that runs the whole decode loop of Llama-3.2-1B at batch size 1,
 | vLLM | 958 | 1,043.8 |
 | SGLang | 903 | 1,107.6 |
 
+The speculative decoding speed changes with the prompt, because it depends on how many guesses are accepted. 4,575 is the average over the 40 prompts. Two prompts run with `demo.py` gave 3,791 and 5,225 tok/s.
+
 Prefill is not included. The draft models used with vLLM and SGLang follow a different format and accept fewer tokens than ours.
 
 ## Files
