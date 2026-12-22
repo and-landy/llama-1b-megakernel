@@ -57,13 +57,18 @@ This earlier kernel takes about 518 µs per token at 128 output tokens.
 nvcc -O3 -DSKIPFC -DQAV -DATTPV -DCOMB2 -DATTW=16 -DGPRE -DDFLAG -DHOIST -DW16 -DW16I -DLRR -DLRRQ -DNOPF \
      -DQSKIP -DSUBSC -DDLITE -DQPH -DFCE -DW16Q -Xptxas --register-usage-level=0 -std=c++17 \
      -gencode arch=compute_100a,code=sm_100a -shared -Xcompiler -fPIC -o libbest.so mks11.cu
-DMI8=1 DLOC=1 LMII=1 python demo.py draft.pt "Why is the sky blue?"
+curl -LO https://github.com/and-landy/llama-1b-megakernel/releases/download/v1.0/Llama-3.2-1B-draft-v5a.pt
+DMI8=1 DLOC=1 LMII=1 python demo.py Llama-3.2-1B-draft-v5a.pt "Why is the sky blue?"
 ```
 
-`draft.pt` is the trained draft model, and **it is not in this repository**. The runner loads it even when speculation is off. To train your own, match this format: a one-layer EAGLE-3-style head that takes the features after target layers 2, 8 and 15, with the `state_dict` keys `fuse.weight`, `fc.weight`, `fc.bias` and `layer.*` (one Llama decoder layer).
+The `.pt` file (327 MB) is the trained draft model, a one-layer EAGLE-3-style head that takes the features after target layers 2, 8 and 15. The runner loads it even when speculation is off.
 
 This is research code for one model on one GPU. Many `#ifdef` flags in the sources are experiments that did not help.
 
 ## License
 
-MIT. This covers the code only. The Llama weights have their own license.
+The code is MIT.
+
+The draft model was trained on Llama 3.2 outputs and is covered by the [Llama 3.2 Community License](LLAMA_LICENSE.txt), not MIT. See also [NOTICE.txt](NOTICE.txt).
+
+Built with Llama.
